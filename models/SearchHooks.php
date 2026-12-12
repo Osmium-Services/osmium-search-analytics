@@ -12,7 +12,7 @@ class SearchHooks
     /**
      * search.performed: count the search against its term for today.
      *
-     * @param array{term: string, resultCount: int, dataSource: object} $payload
+     * @param array{term: string, resultCount: int, dataSource: \Osmium\Core\Library\OsmiumPDO} $payload
      */
     public static function searchPerformed(array $payload): void
     {
@@ -25,7 +25,7 @@ class SearchHooks
     /**
      * search.synonyms: the shop asks for every term and the words it should also match.
      *
-     * @param array{dataSource: object} $payload
+     * @param array{dataSource: \Osmium\Core\Library\OsmiumPDO} $payload
      * @return array<string, string[]>|null null when there are none
      */
     public static function synonyms(array $payload): ?array
