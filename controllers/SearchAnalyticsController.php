@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Osmium\Services\SearchAnalytics\Controllers;
 
+use Osmium\Core\Library\OsmiumPDO;
 use Osmium\Modules\Admin\Core\AdminController;
 use Osmium\Services\SearchAnalytics\Models\SearchLog;
 use Osmium\Services\SearchAnalytics\Models\SearchTerms;
@@ -21,8 +22,8 @@ class SearchAnalyticsController extends AdminController
 {
     public function index(): void
     {
-        $log = new SearchLog($this->osmium->dataSource);
-        $synonyms = (new SearchSynonyms($this->osmium->dataSource))->all();
+        $log = new SearchLog($this->database());
+        $synonyms = (new SearchSynonyms($this->database()))->all();
 
         $suggestionTerms = SearchTerms::suggestionTerms(\array_keys($synonyms), $log->brandNames(), $log->modelNames());
         $failed = SearchTerms::withSuggestions(SearchTerms::withoutSynonyms($log->failed(), $synonyms), $suggestionTerms);
@@ -53,7 +54,7 @@ class SearchAnalyticsController extends AdminController
 
         $term = \strtolower(\trim($input['term'] ?? ''));
         $target = \strtolower(\trim($input['target'] ?? ''));
-        $error = (new SearchSynonyms($this->osmium->dataSource))->add($term, $target);
+        $error = (new SearchSynonyms($this->database()))->add($term, $target);
 
         $this->respond($error === null ? ['success' => true, 'term' => $term, 'target' => $target] : ['success' => false, 'error' => $error]);
     }
@@ -63,5 +64,10 @@ class SearchAnalyticsController extends AdminController
     {
         echo \json_encode($data);
         exit;
+    }
+
+    private function database(): OsmiumPDO
+    {
+        return $this->osmium->dataSource ?? throw new \LogicException('The service needs a database connection');
     }
 }

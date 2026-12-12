@@ -78,6 +78,7 @@ final class SearchSynonymsTest extends DatabaseTestCase
         $this->synonyms->add($term, 'module');
 
         $result = SearchHooks::synonyms(['dataSource' => $this->db]);
+        $this->assertNotNull($result);
 
         $this->assertSame(['module'], $result[$term]);
     }
