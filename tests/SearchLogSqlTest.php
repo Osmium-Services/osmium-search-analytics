@@ -43,7 +43,10 @@ class SearchLogSqlTest extends DatabaseTestCase
         )->execute();
     }
 
-    /** @return array<int, array<string, mixed>> this run's rows from a list, in the order returned */
+    /**
+     * @param array<int, array<string, mixed>> $rows
+     * @return array<int, array<string, mixed>> this run's rows from a list, in the order returned
+     */
     private function mine(array $rows): array
     {
         return \array_values(\array_filter($rows, fn(array $row): bool => \str_starts_with($row['search_term'], $this->runTag)));

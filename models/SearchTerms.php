@@ -43,7 +43,11 @@ class SearchTerms
         return \array_values(\array_filter($searches, static fn(array $search): bool => !isset($synonyms[$search['search_term']])));
     }
 
-    /** The first suggestion within a few typos of the term (and not the term itself), or null */
+    /**
+     * The first suggestion within a few typos of the term (and not the term itself), or null
+     *
+     * @param string[] $suggestionTerms
+     */
     public static function findSuggestion(string $term, array $suggestionTerms): ?string
     {
         $termLength = \strlen($term);
@@ -59,6 +63,7 @@ class SearchTerms
 
     /**
      * @param array<int, array<string, mixed>> $searches
+     * @param string[] $suggestionTerms
      * @return array<int, array<string, mixed>> The searches with a 'suggestion' (or null) added
      */
     public static function withSuggestions(array $searches, array $suggestionTerms): array
@@ -70,7 +75,10 @@ class SearchTerms
         return $searches;
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * @param array<string, mixed> $search
+     * @return array<string, mixed>
+     */
     public static function formatTop(array $search): array
     {
         $results = (int) $search['results'];
@@ -84,7 +92,10 @@ class SearchTerms
         ];
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * @param array<string, mixed> $search
+     * @return array<string, mixed>
+     */
     public static function formatFailed(array $search): array
     {
         return [

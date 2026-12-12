@@ -61,6 +61,7 @@ class SearchLog extends Model
         return \array_column($this->many('distinct-models.sql'), 'model_name');
     }
 
+    /** @return list<array<string, mixed>> */
     private function many(string $file): array
     {
         return $this->database->prepare(sql: $this->loadSqlFile($file), bindings: [])->resultset();

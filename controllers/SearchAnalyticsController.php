@@ -40,7 +40,7 @@ class SearchAnalyticsController extends AdminController
         $this->setView('search-analytics/index.phtml');
     }
 
-    public function action()
+    public function action(): void
     {
         \header('Content-Type: application/json');
 
@@ -58,6 +58,7 @@ class SearchAnalyticsController extends AdminController
         $this->respond($error === null ? ['success' => true, 'term' => $term, 'target' => $target] : ['success' => false, 'error' => $error]);
     }
 
+    /** @param array<string, mixed> $data */
     private function respond(array $data): never
     {
         echo \json_encode($data);

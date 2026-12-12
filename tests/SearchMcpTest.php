@@ -65,6 +65,7 @@ final class SearchMcpTest extends TestCase
         $this->assertSame('order 1234', SearchMcp::safeTerm('order 1234')); // Five digits or fewer is not a number to hide
     }
 
+    /** @return array<string, string> */
     private function stats(): array
     {
         return ['total_searches' => '200', 'unique_terms' => '40', 'failed_searches' => '30'];
